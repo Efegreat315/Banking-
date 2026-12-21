@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asterra Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ribbon">DEMO ENVIRONMENT · FICTIONAL DATA · NO REAL BANKING OR PAYMENTS</div>
+<header><a class="brand" href="#"><span class="mark">A</span><span>ASTERRA <i>DIGITAL</i></span></a><div id="header-user" class="muted"></div></header>
+<main>
+<section id="auth-view" class="auth-layout">
+  <div class="intro"><div class="eyebrow">A smarter way to manage money</div><h1>Welcome to<br><span>Asterra Digital.</span></h1><p>A secure demonstration banking experience with separate customer and administrator access.</p><div class="feature"><b>01</b><span>Private sign-in with Supabase Authentication</span></div><div class="feature"><b>02</b><span>Customer and administrator workspaces</span></div><div class="feature"><b>03</b><span>Demo balances and simulated transactions</span></div></div>
+  <div class="panel auth-panel">
+    <div class="switch"><button id="login-tab" class="selected">Sign in</button><button id="signup-tab">Create customer account</button></div>
+    <form id="auth-form">
+      <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label>
+      <label id="name-wrap" class="hide">Full name<input id="full-name" type="text" autocomplete="name" placeholder="Your full name"></label>
+      <button class="primary full" id="auth-submit">Sign in securely</button>
+      <p id="auth-message" class="message" role="status"></p>
+    </form>
+    <p class="fine">New customer accounts receive customer permissions only. Administrator access must be granted manually by the project owner in Supabase.</p>
+  </div>
+</section>
+
+<section id="app-view" class="hide">
+  <div class="welcome"><div><div class="eyebrow" id="workspace-label">CUSTOMER PORTAL</div><h1 id="welcome-title">Your account</h1><p class="muted" id="welcome-subtitle">Your demo account overview.</p></div><div class="head-actions"><select id="currency"><option value="NGN">NGN · ₦</option><option value="USD">USD · $</option></select><button class="outline" id="signout">Sign out</button></div></div>
+  <nav id="admin-nav" class="tabs hide"><button class="active" data-pane="overview">Overview</button><button data-pane="customers">Customers</button><button data-pane="transactions">Transactions & requests</button><button data-pane="audit">Audit log</button></nav>
+  <div id="customer-pane">
+    <div class="dashboard-grid">
+      <article class="balance-card"><div class="card-top"><span>AVAILABLE DEMO BALANCE</span><span class="tag">DEMO ACCOUNT</span></div><div id="balance" class="balance-value">₦0.00</div><div class="account-foot"><span id="account-name">Customer</span><span id="account-number">AST-••••</span></div></article>
+      <article class="panel quick"><h3>Demo actions</h3><p class="muted">Create simulated requests. No money moves.</p><div class="quick-actions"><button data-action="Deposit">＋<small>Deposit</small></button><button data-action="Withdrawal">↗<small>Withdrawal</small></button><button data-action="Transfer">⇄<small>Transfer</small></button></div><p id="action-message" class="message"></p></article>
+      <article class="panel span-2"><div class="section-heading"><h3>Recent activity</h3><span class="muted">Your account</span></div><div id="customer-transactions" class="activity-list"></div></article>
+      <article class="panel"><h3>Account information</h3><div class="detail"><span>Account holder</span><b id="detail-name">—</b></div><div class="detail"><span>Email</span><b id="detail-email">—</b></div><div class="detail"><span>Account type</span><b>Demo account</b></div><div class="detail"><span>Account ID</span><b id="detail-id">—</b></div></article>
+      <article class="panel"><h3>Security</h3><div class="detail"><span>Authentication</span><b class="green">Supabase Auth</b></div><div class="detail"><span>Permissions</span><b id="role-label">Customer</b></div><p class="callout">Your password is handled by Supabase Authentication and is never stored in this website's database.</p></article>
+    </div>
+  </div>
+  <div id="admin-pane" class="hide">
+    <div id="admin-overview" class="dashboard-grid">
+      <article class="panel metric"><span>REGISTERED CUSTOMERS</span><b id="customer-count">—</b></article><article class="panel metric"><span>DEMO TRANSACTIONS</span><b id="transaction-count">—</b></article><article class="panel metric"><span>PENDING REQUESTS</span><b id="pending-count">—</b></article>
+      <article class="panel metric"><span>ACTIVE CUSTOMERS</span><b id="active-count">—</b></article>
+      <article class="panel metric"><span>TOTAL DEMO BALANCE · SELECTED CURRENCY</span><b id="total-demo-balance">—</b></article>
+      <article class="panel span-2"><h3>Administrator controls</h3><p class="muted">Review simulated deposit, withdrawal and transfer requests; manage demo customer balances and account status; inspect audit history.</p><div class="callout">Approving or rejecting a request only changes its demo status. It does not move money, create a real payment, or prove that a payment was received.</div><p id="admin-message" class="message" role="status"></p></article>
+    </div>
+    <div id="admin-customers" class="panel hide"><div class="section-heading"><h3>Customer management</h3><button class="outline" id="refresh-customers">Refresh</button></div><label class="search-label">Search customers<input id="customer-search" type="search" placeholder="Name, customer ID or demo account"></label><div class="table-wrap"><table><thead><tr><th>Name</th><th>Customer ID</th><th>Demo account</th><th>Demo balance</th><th>Status</th><th>Actions</th></tr></thead><tbody id="customers-body"></tbody></table></div></div>
+    <div id="admin-transactions" class="panel hide"><div class="section-heading"><h3>All demo transactions and requests</h3><button class="outline" id="refresh-transactions">Refresh</button></div><label class="search-label">Filter by status<select id="transaction-filter"><option value="all">All statuses</option><option value="pending">Pending review</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="completed">Completed</option></select></label><div class="table-wrap"><table><thead><tr><th>Date</th><th>Customer</th><th>Type</th><th>Amount</th><th>Status</th><th>Review action</th></tr></thead><tbody id="transactions-body"></tbody></table></div><p class="fine">Review actions are simulated status changes only. No real deposits, withdrawals or transfers are performed.</p></div>
+    <div id="admin-audit" class="panel hide"><h3>Administrator audit log</h3><div id="audit-list" class="activity-list"></div></div>
+  </div>
+</section>
+</main>
+<footer>Asterra Digital is a fictional demonstration product. It is not a bank, does not hold funds, and does not provide real transfers, deposits or withdrawals.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
