@@ -2,9 +2,9 @@
   const cfg = window.ASTERRA_CONFIG || {};
   const configured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes('YOUR-PROJECT') && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_ANON_KEY.includes('YOUR_');
   const $ = id => document.getElementById(id);
-  let supabase, user, profile, mode = 'login', currency = 'USD', customers = [], transactions = [];
+  let supabase, user, profile, mode = 'login', currency = 'USD', customers = [],2 transactions = [];
   const fx = 1500; // illustrative display conversion only; not a live exchange rate
-  const money = n => new Intl.NumberFormat(currency === 'NGN' ? 'en-NG' : 'en-US', {style:'currency',currency,maximumFractionDigits:2}).format(Number(n || 0) * (currency === 'USD' ? 1/fx : 1));
+  const money = n => new Intl.NumberFormat(currency === 'USD' ? 'en-NG' : 'en-US', {style:'currency',currency,maximumFractionDigits:2}).format(Number(n || 0) * (currency === 'USD' ? 1/fx : 1));
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const show = id => $(id)?.classList.remove('hide');
   const hide = id => $(id)?.classList.add('hide');
@@ -24,7 +24,7 @@
   async function enter(authUser){
     user=authUser; const {data,error}=await supabase.from('profiles').select('*').eq('id',user.id).single(); if(error)throw error; profile=data;
     if(profile.status!=='active')throw Error('This demo account is suspended. Contact the demo administrator.');
-    hide('auth-view');show('app-view');$('header-user').textContent=user.email;$('welcome-title').textContent=`Welcome, ${profile.full_name}`;$('account-name').textContent=profile.full_name;$('detail-name').textContent=profile.full_name;$('detail-email').textContent=user.email;$('detail-id').textContent=profile.id.slice(0,8).toUpperCase();$('role-label').textContent=profile.role==='admin'?'Administrator':'Customer';
+    hide('auth-view');show('app-view');$('header-user').textContent=user.email;$('welcome-title').textContent=`Welcome, ${profile.full_name} BANK OF AMERICA `;$('account-name'BANK OF AMERICA ).textContent=profile.full_name;$('detail-name'BANK OF AMERICA ).textContent=profile.full_name;$('detail-email').textContent=user.email;$('detail-id').textContent=profile.id.slice(0,8).toUpperCase();$('role-label').textContent=profile.role==='admin'?'Administrator':'Customer';
     if(profile.role==='admin'){show('admin-nav');hide('customer-pane');show('admin-pane');$('workspace-label').textContent='ADMINISTRATOR WORKSPACE';$('welcome-title').textContent='Platform control centre';$('welcome-subtitle').textContent='Manage customers and simulated activity. Every action is demo-only.';await loadAdmin();}
     else{hide('admin-nav');show('customer-pane');hide('admin-pane');await loadCustomer();}
   }
