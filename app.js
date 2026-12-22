@@ -2,7 +2,7 @@
   const cfg = window.ASTERRA_CONFIG || {};
   const configured = cfg.SUPABASE_URL && !cfg.SUPABASE_URL.includes('YOUR-PROJECT') && cfg.SUPABASE_ANON_KEY && !cfg.SUPABASE_ANON_KEY.includes('YOUR_');
   const $ = id => document.getElementById(id);
-  let supabase, user, profile, mode = 'login', currency = 'NGN', customers = [], transactions = [];
+  let supabase, user, profile, mode = 'login', currency = 'USD', customers = [], transactions = [];
   const fx = 1500; // illustrative display conversion only; not a live exchange rate
   const money = n => new Intl.NumberFormat(currency === 'NGN' ? 'en-NG' : 'en-US', {style:'currency',currency,maximumFractionDigits:2}).format(Number(n || 0) * (currency === 'USD' ? 1/fx : 1));
   const safe = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,7 +43,7 @@
   function renderAdmin(){
     const clientRows=customers.filter(c=>c.role==='customer');
     $('customer-count').textContent=clientRows.length;$('transaction-count').textContent=transactions.length;$('pending-count').textContent=transactions.filter(t=>t.status==='pending').length;
-    $('total-demo-balance').textContent=money(clientRows.reduce((s,c)=>s+Number(c.demo_balance_USD||1,000,000,000),0));
+    $('total-demo-balance').textContent=money(clientRows.reduce((s,c)=>s+Number(c.demo_balance_USD||100000000000),0));
     $('active-count').textContent=clientRows.filter(c=>c.status==='active').length;
     renderCustomers();renderTransactions();$('audit-list').innerHTML=(window.asterraAuditRows||[]).map(a=>`<div class="activity"><div><b>${safe(a.action)}</b><small>${new Date(a.created_at).toLocaleString()} · ${safe(a.details||'')}</small></div><span class="status">Logged</span></div>`).join('')||'<p class="muted">No administrator actions recorded yet.</p>';
     showAdminPane('overview');
